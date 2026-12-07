@@ -54,7 +54,7 @@ function AssistantActivityPage() {
 
   const assistantsOptions = assistants?.map((assistant) => getOptions(assistant.uuid, assistant.name));
   const payload: AssistantActivityPayload = {
-    uuid: assistant,
+    assistantUuid: assistant,
     activityDescription: description || null,
     producedQuantity: producedQuantity,
     type: activityType,

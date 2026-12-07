@@ -10,7 +10,7 @@ export interface AssistantsActivities {
 }
 
 export interface AssistantActivityPayload {
-  uuid: string;
+  assistantUuid: string;
   activityDescription?: string | null;
   producedQuantity: number;
   type: string;
