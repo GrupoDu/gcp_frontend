@@ -85,27 +85,11 @@ function Options({ handleClick }: { handleClick: () => void }) {
   const isAdmin = role === "Admin";
 
   if (isAdmin) {
-    return ADMIN_PAGES.map((option) => (
-      <MenuOption
-        onClick={handleClick}
-        key={option.menuTitle}
-        MenuIcon={option.MenuIcon}
-        isSelected={option.pageName === pathname.split("/")[1]}
-        href={option.href}
-        menuTitle={option.menuTitle}
-      />
-    ));
+    return ADMIN_PAGES.map((option) => <MenuOption onClick={handleClick} key={option.menuTitle} menuLink={option} />);
   }
 
   return SUPERVISOR_PAGES.map((option) => (
-    <MenuOption
-      onClick={handleClick}
-      key={option.menuTitle}
-      MenuIcon={option.MenuIcon}
-      isSelected={option.pageName === pathname.split("/")[1]}
-      href={option.href}
-      menuTitle={option.menuTitle}
-    />
+    <MenuOption onClick={handleClick} key={option.menuTitle} menuLink={option} />
   ));
 }
 
