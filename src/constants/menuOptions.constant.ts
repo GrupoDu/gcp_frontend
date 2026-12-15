@@ -1,17 +1,45 @@
 import { IoMdClipboard } from "react-icons/io";
 import { LuGoal } from "react-icons/lu";
 import { MdDashboard } from "react-icons/md";
-import { FaUserCog } from "react-icons/fa";
+import { FaRegIdBadge, FaUserCog } from "react-icons/fa";
 import { GrAnalytics, GrUserWorker } from "react-icons/gr";
+import { IconType } from "react-icons";
 
-const DEFAULT_URL = (pathname: string) => `/${pathname}?page=1&pageSize=10`;
+export interface Sublink {
+  sublinkName: string;
+  href: string;
+}
 
-export const SUPERVISOR_PAGES = [
+export interface MenuLink {
+  MenuIcon: IconType;
+  pageName: string;
+  href: string;
+  menuTitle: string;
+  sublinks?: Sublink[];
+}
+
+const DEFAULT_URL = (pathname: string) => `${pathname}?page=1&pageSize=10`;
+
+export const SUPERVISOR_PAGES: MenuLink[] = [
   {
     MenuIcon: IoMdClipboard,
     pageName: "producao",
     href: "producao",
     menuTitle: "Produção",
+    sublinks: [
+      {
+        sublinkName: "Individual",
+        href: "/producao/individual",
+      },
+      {
+        sublinkName: "Soldadores",
+        href: DEFAULT_URL("/producao/soldadores"),
+      },
+      {
+        sublinkName: "Assistentes",
+        href: DEFAULT_URL("/producao/assistentes"),
+      },
+    ],
   },
   {
     MenuIcon: LuGoal,
@@ -19,21 +47,9 @@ export const SUPERVISOR_PAGES = [
     href: DEFAULT_URL("metas"),
     menuTitle: "Metas",
   },
-  {
-    MenuIcon: IoMdClipboard,
-    pageName: "soldadores",
-    href: DEFAULT_URL("soldadores"),
-    menuTitle: "Soldadores",
-  },
-  {
-    MenuIcon: IoMdClipboard,
-    pageName: "assistentes",
-    href: DEFAULT_URL("assistentes"),
-    menuTitle: "Assistentes",
-  },
 ];
 
-export const ADMIN_PAGES = [
+export const ADMIN_PAGES: MenuLink[] = [
   {
     MenuIcon: MdDashboard,
     pageName: "dashboard",
@@ -43,20 +59,22 @@ export const ADMIN_PAGES = [
   {
     MenuIcon: IoMdClipboard,
     pageName: "producao",
-    href: "producao",
+    href: "/producao",
     menuTitle: "Produção",
-  },
-  {
-    MenuIcon: IoMdClipboard,
-    pageName: "soldadores",
-    href: DEFAULT_URL("soldadores"),
-    menuTitle: "Soldadores",
-  },
-  {
-    MenuIcon: IoMdClipboard,
-    pageName: "assistentes",
-    href: DEFAULT_URL("assistentes"),
-    menuTitle: "Assistentes",
+    sublinks: [
+      {
+        sublinkName: "Individual",
+        href: "/producao/individual",
+      },
+      {
+        sublinkName: "Soldadores",
+        href: DEFAULT_URL("/producao/soldadores"),
+      },
+      {
+        sublinkName: "Assistentes",
+        href: DEFAULT_URL("/producao/assistentes"),
+      },
+    ],
   },
   {
     MenuIcon: LuGoal,
