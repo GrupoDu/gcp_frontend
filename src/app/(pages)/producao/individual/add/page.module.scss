@@ -1,0 +1,73 @@
+.employeeProductionForm {
+  border: 1px solid var(--default-border);
+  padding: .8rem;
+  border-radius: .4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+
+  .topInputs {
+    display: flex;
+    gap: .4rem;
+  }
+
+  .processObs {
+    border-radius: .2rem;
+    border: 1px solid var(--default-border);
+    padding: .4rem;
+    font-style: italic;   
+    opacity: .6;
+    font-size: 1rem;
+    align-items: center;
+  }
+  
+  .bottomInput {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    
+    
+  }
+
+  .steps {
+    list-style-position: inside; 
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    
+    li {
+      display: flex;
+      gap: .4rem;
+      align-items: center;
+    }
+  }
+  
+  button,
+  .backButton{
+    width: fit-content;
+    padding: .6rem;
+    border-radius: .2rem;
+    cursor: pointer;
+  }
+  
+  button {
+    background-color: transparent;
+    border: 1px solid var(--default-border);
+  }
+  
+  .buttons {
+    display: flex;
+    gap: .4rem;
+  }
+  
+  .backButton {
+    display: flex;
+    align-items: center;
+    padding: .4rem 1rem;
+    text-decoration: none;
+    justify-content: center;
+    background-color: black; 
+    color: white;
+  }
+}
+

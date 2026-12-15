@@ -1,0 +1,18 @@
+.backButton {
+  padding: .6rem 2rem ;
+  color: white;
+  background-color: black;
+  border-radius: .4rem;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.notFound {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 1px dashed var(--default-border);
+  justify-content: center;
+  padding: 1rem;
+  border-radius: .2rem;
+}
