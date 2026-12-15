@@ -10,7 +10,7 @@ import {
 } from "@/types/employeeProduction.interface";
 import PageHeader from "@/components/ui/pageHeader";
 import { FaRegIdBadge } from "react-icons/fa";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { useSearchParams } from "next/navigation";
 
@@ -22,9 +22,33 @@ async function getProductionScoring(month: number): Promise<IEmployeeProductionM
 }
 
 export default function ScorePage() {
+  return (
+    <div className={"pageContainer"}>
+      <PageHeader HeaderIcon={FaRegIdBadge} headerTitle={"Desempenho de Produção"} />
+      <main className="mainContainer">
+        <Link href={"/producao/individual"} className={styles.backButton}>
+          Voltar
+        </Link>
+        <Suspense>
+          <DisplayScore />
+        </Suspense>
+      </main>
+    </div>
+  );
+}
+
+function DisplayScore() {
   const searchParams = useSearchParams();
-  const month = Number(searchParams.get("month")) ?? new Date().getMonth();
   const [productionScore, setProductionScore] = useState<IEmployeeProductionMonthlyAnalysisScore | null>(null);
+  const month = Number(searchParams.get("month")) ?? new Date().getMonth();
+  const tableHeads = [
+    "FUNCIONÁRIO",
+    "PONTUAÇÃO TOTAL",
+    "EXTRA",
+    "PERDIDOS",
+    "RESPONSÁVEL POR",
+    "PRODUÇÕES FINALIZADAS",
+  ];
 
   useEffect(() => {
     const fetchData = async () => {
@@ -41,34 +65,11 @@ export default function ScorePage() {
     fetchData();
   }, []);
 
-  return (
-    <div className={"pageContainer"}>
-      <PageHeader HeaderIcon={FaRegIdBadge} headerTitle={"Desempenho de Produção"} />
-      <main className="mainContainer">
-        <Link href={"/producao/individual"} className={styles.backButton}>
-          Voltar
-        </Link>
-        <DisplayScore employeeScoring={productionScore?.employeeScoring} />
-      </main>
-    </div>
-  );
-}
-
-function DisplayScore({ employeeScoring }: { employeeScoring?: IEmployeeProductionScore[] }) {
-  const tableHeads = [
-    "FUNCIONÁRIO",
-    "PONTUAÇÃO TOTAL",
-    "EXTRA",
-    "PERDIDOS",
-    "RESPONSÁVEL POR",
-    "PRODUÇÕES FINALIZADAS",
-  ];
-
-  if (!employeeScoring || employeeScoring.length < 1) return <ScoreNotFound />;
+  if (!productionScore?.employeeScoring || productionScore?.employeeScoring.length < 1) return <ScoreNotFound />;
 
   return (
     <TableList tHeadValues={tableHeads} isListPopulated={true}>
-      {employeeScoring.map((score) => (
+      {productionScore.employeeScoring.map((score) => (
         <tr>
           <td>{score.employeeName}</td>
           <td>{score.totalPoints} Pontos</td>
