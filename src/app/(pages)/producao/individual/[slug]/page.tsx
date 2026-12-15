@@ -6,7 +6,7 @@ import { FaRegIdBadge } from "react-icons/fa";
 import { api } from "@/services/api";
 import { IEmployeeProduction, IProductionStep, IUpdateStep } from "@/types/employeeProduction.interface";
 import { useParams, useRouter } from "next/navigation";
-import { ChangeEvent, ChangeEventHandler, Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { SelectOption } from "@/types/selectOption.interface";
@@ -27,20 +27,10 @@ async function getEmployeeProduction(employeeProductionUuid: string): Promise<IE
 export default function EmployeeProductionPage() {
   const params = useParams<{ slug: string }>();
   const [employeeProduction, setEmployeeProduction] = useState<IEmployeeProduction | null>(null);
-  const [stepsToUpdate, setStepsToUpdate] = useState<IUpdateStep[]>([]);
   const [employeesOptions, setEmployeesOptions] = useState<SelectOption[]>([]);
   const [refetch, setRefetch] = useState(0);
   const router = useRouter();
-  const { isLoading, setIsLoading } = useLoading();
-
-  const addStepToUpdate = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.checked) {
-      setStepsToUpdate((prev) => [...prev, { stepName: e.target.value, employeeUuid: "" }]);
-      return;
-    }
-
-    setStepsToUpdate(stepsToUpdate.filter((s) => s.stepName !== e.target.value));
-  };
+  const { setIsLoading } = useLoading();
 
   const markProductionAsDone = async () => {
     setIsLoading(true);
@@ -52,6 +42,7 @@ export default function EmployeeProductionPage() {
     } catch (e) {
       toast.error("Houve um erro ao marcar a produção como concluída.");
       console.error((e as Error).message);
+    } finally {
       setIsLoading(false);
     }
   };
@@ -105,12 +96,7 @@ export default function EmployeeProductionPage() {
           </div>
           <div className={styles.steps}>
             {employeeProduction?.productionSteps.map((s) => (
-              <DisplayProcess
-                employeesOptions={employeesOptions}
-                stepUpdateFunc={(e) => addStepToUpdate(e)}
-                productionStep={s}
-                setRefetch={setRefetch}
-              />
+              <DisplayProcess employeesOptions={employeesOptions} productionStep={s} setRefetch={setRefetch} />
             ))}
           </div>
           <div className={styles.buttons}>
@@ -131,7 +117,7 @@ export default function EmployeeProductionPage() {
 }
 
 function ProductionStatus({ status }: { status?: string | null }) {
-  const { isLoading, setIsLoading } = useLoading();
+  const { isLoading } = useLoading();
 
   if (isLoading) {
     return (
@@ -160,22 +146,18 @@ function ProductionStatus({ status }: { status?: string | null }) {
 
 type DisplayProcessProps = {
   productionStep?: IProductionStep | null;
-  stepUpdateFunc: (e: ChangeEvent<HTMLInputElement>) => void;
   employeesOptions: SelectOption[];
   setRefetch: Dispatch<SetStateAction<number>>;
 };
 
-function DisplayProcess({ productionStep, stepUpdateFunc, employeesOptions, setRefetch }: DisplayProcessProps) {
+function DisplayProcess({ productionStep, employeesOptions, setRefetch }: DisplayProcessProps) {
   const params = useParams<{ slug: string }>();
-  const [employee, setEmployees] = useState<SelectOption[]>();
   const [currentStep, setCurrentStep] = useState<IUpdateStep>({
     stepName: "",
     employeeUuid: "",
   });
-  const [updateDone, setUpdateDone] = useState(false);
   const canSendUpdate = currentStep.stepName.trim() !== "" && currentStep.employeeUuid.trim() !== "";
-  const router = useRouter();
-  const { setIsLoading, isLoading } = useLoading();
+  const { setIsLoading } = useLoading();
 
   const handleUpdateStep = async () => {
     if (!canSendUpdate) {
@@ -265,5 +247,5 @@ async function updateStep(updatedStep: IUpdateStep, productionUuid: string) {
     employeeUuid: updatedStep.employeeUuid,
   });
 
-  const data = response.data;
+  return response.data;
 }
