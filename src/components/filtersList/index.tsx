@@ -29,7 +29,18 @@ function clearFilters(searchParams: URLSearchParams) {
   return params.toString();
 }
 
-const FiltersList = (props: FiltersListProps) => {
+/**
+ * Componente container de filtros
+ *
+ * @param param0
+ * @param param0.buttonLabel - Texto dentro de botão de ação
+ * @param param0.children - Conteúdo wrapped
+ * @param param0.filterFunc - Função que roda no filtro.
+ * @param param0.hrefButton - Href do button
+ * @param param0.style - Estilos custom
+ * @constructor
+ */
+const FiltersList = ({ buttonLabel, children, filterFunc, hrefButton, style }: FiltersListProps) => {
   const { setOpenMobile, openMobile } = useOpenMobile();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -41,9 +52,9 @@ const FiltersList = (props: FiltersListProps) => {
   };
 
   return (
-    <div style={props.style} className={`${styles.filtersListContainer} filter`}>
+    <div style={style} className={`${styles.filtersListContainer} filter`}>
       <div className={styles.desktopFilters}>
-        {props.children}
+        {children}
         <label className={styles.filterButton}>
           <span>Limpar Filtros</span>
           <button type="button" onClick={handleClear}>
@@ -51,8 +62,8 @@ const FiltersList = (props: FiltersListProps) => {
           </button>
         </label>
         <label className={styles.addButton}>
-          <span>{props.buttonLabel}</span>
-          <LinkButton href={props.hrefButton} color="black" fullWidth={true}>
+          <span>{buttonLabel}</span>
+          <LinkButton href={hrefButton} color="black" fullWidth={true}>
             <FaPlus color={"white"} />
             <span>Adicionar</span>
           </LinkButton>
