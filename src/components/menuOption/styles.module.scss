@@ -19,13 +19,6 @@
     font-weight: 400;
   }
 
-  .selected {
-    color: white;
-  }
-
-  .menuIcon.selected {
-    color: white;
-  }
 
   .menuIcon {
     color: #000000;
@@ -37,6 +30,50 @@
   &:hover {
     transform: translateX(0.4em);
   }
+}
+
+.sublinksList {
+  list-style: none inside none;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-left: 1rem;
+
+  .sublink {
+    opacity: .6;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .link {
+      padding: .4rem;
+      border-radius: .2rem;
+      border: 1px solid var(--default-border);
+      text-decoration: none;
+      color: black;
+    }
+  }
+
+  .selected {
+    opacity: 1;
+
+    .link {
+      background-color: colors.$menuSelectedTextBlue;
+      color: white;
+      border-color: colors.$menuSelectedTextBlue;
+      font-weight: bold;
+    }
+  }
+}
+
+.selected {
+  color: white;
+}
+
+
+
+.menuIcon.selected {
+  color: white;
 }
 
 .menuOptionContainer.selected {
