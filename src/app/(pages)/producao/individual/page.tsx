@@ -18,7 +18,7 @@ import {
   IEmployeeProductionScore,
   IFormatedEmployeeProduction,
 } from "@/types/employeeProduction.interface";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { useLoading } from "@/hooks/useLoading";
@@ -84,22 +84,24 @@ export default function IndividualProductionPage() {
         </div>
         <div className={styles.listContainer}>
           <OpenMobileProvider>
-            <FiltersList hrefButton={"individual/add"} buttonLabel={"Adiciona produção"}>
-              <EmployeeDropdown />
-              <FilterDropdown placeholder={"Funcionário"} label={"Funcionário"} setValue={() => {}}>
-                <option value="" disabled={true} selected={true}>
-                  Escolha um funcionário
-                </option>
-              </FilterDropdown>
-              <FilterDropdown placeholder={"Status"} label={"Status"} setValue={() => {}}>
-                <option value="" disabled={true} selected={true}>
-                  Escolha um status
-                </option>
-                {EMPLOYEE_PRODUCTION_STATUS.map((s) => (
-                  <option value={s.value}>{s.label}</option>
-                ))}
-              </FilterDropdown>
-            </FiltersList>
+            <Suspense>
+              <FiltersList hrefButton={"individual/add"} buttonLabel={"Adiciona produção"}>
+                <EmployeeDropdown />
+                <FilterDropdown placeholder={"Funcionário"} label={"Funcionário"} setValue={() => {}}>
+                  <option value="" disabled={true} selected={true}>
+                    Escolha um funcionário
+                  </option>
+                </FilterDropdown>
+                <FilterDropdown placeholder={"Status"} label={"Status"} setValue={() => {}}>
+                  <option value="" disabled={true} selected={true}>
+                    Escolha um status
+                  </option>
+                  {EMPLOYEE_PRODUCTION_STATUS.map((s) => (
+                    <option value={s.value}>{s.label}</option>
+                  ))}
+                </FilterDropdown>
+              </FiltersList>
+            </Suspense>
           </OpenMobileProvider>
           <TableList tHeadValues={tableHeads} isListPopulated={true}>
             <DisplayEmployeesProductionsList month={month} />
