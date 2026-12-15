@@ -5,7 +5,7 @@ import PageHeader from "@/components/ui/pageHeader";
 import { FaRegIdBadge } from "react-icons/fa";
 import TextInput from "@/components/ui/textInput";
 import SelectInput from "@/components/ui/selectInput";
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { ICreateEmployeeProduction, ICreateProductionStep } from "@/types/employeeProduction.interface";
 import { api } from "@/services/api";
 import { Employee } from "@/types/employee.interface";
@@ -48,7 +48,7 @@ export default function AddEmployeeProductionPage() {
     }));
   };
 
-  const createEmployeeProduction = async (e: SubmitEvent<HTMLFormElement>) => {
+  const createEmployeeProduction = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
 
