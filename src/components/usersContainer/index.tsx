@@ -5,7 +5,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { User } from "@/types/user.interface";
 import ListItem from "@/components/userListItem";
 import { TableList } from "@/components/lists/tableList";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { USER_TABLE_HEADS } from "@/constants/tableHeads.constant";
 import { toast } from "react-toastify";
 import { api } from "@/services/api";
@@ -46,9 +46,11 @@ const UsersContainer = () => {
   ));
 
   return (
-    <TableList tHeadValues={USER_TABLE_HEADS} isListPopulated={isListPopulated}>
-      {displayList}
-    </TableList>
+    <div className="tableWrapper">
+      <TableList tHeadValues={USER_TABLE_HEADS} isListPopulated={isListPopulated}>
+        {displayList}
+      </TableList>
+    </div>
   );
 };
 
