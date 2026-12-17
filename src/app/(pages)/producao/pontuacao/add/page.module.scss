@@ -1,73 +1,70 @@
 .employeeProductionForm {
   border: 1px solid var(--default-border);
-  padding: .8rem;
-  border-radius: .4rem;
+  padding: 0.8rem;
+  border-radius: 0.4rem;
   display: flex;
   flex-direction: column;
-  gap: .6rem;
+  gap: 0.6rem;
 
   .topInputs {
     display: flex;
-    gap: .4rem;
+    gap: 0.4rem;
   }
 
   .processObs {
-    border-radius: .2rem;
+    border-radius: 0.2rem;
     border: 1px solid var(--default-border);
-    padding: .4rem;
-    font-style: italic;   
-    opacity: .6;
+    padding: 0.4rem;
+    font-style: italic;
+    opacity: 0.6;
     font-size: 1rem;
     align-items: center;
   }
-  
+
   .bottomInput {
     display: flex;
     flex-direction: column;
-    gap: .4rem;
-    
-    
+    gap: 0.4rem;
   }
 
   .steps {
-    list-style-position: inside; 
+    list-style-position: inside;
     display: flex;
     flex-direction: column;
-    gap: .4rem;
-    
+    gap: 0.4rem;
+
     li {
       display: flex;
-      gap: .4rem;
+      gap: 0.4rem;
       align-items: center;
     }
   }
-  
+
   button,
-  .backButton{
+  .backButton {
     width: fit-content;
-    padding: .6rem;
-    border-radius: .2rem;
+    padding: 0.6rem;
+    border-radius: 0.2rem;
     cursor: pointer;
   }
-  
+
   button {
     background-color: transparent;
     border: 1px solid var(--default-border);
   }
-  
+
   .buttons {
     display: flex;
-    gap: .4rem;
+    gap: 0.4rem;
   }
-  
+
   .backButton {
     display: flex;
     align-items: center;
-    padding: .4rem 1rem;
+    padding: 0.4rem 1rem;
     text-decoration: none;
     justify-content: center;
-    background-color: black; 
+    background-color: black;
     color: white;
   }
 }
-

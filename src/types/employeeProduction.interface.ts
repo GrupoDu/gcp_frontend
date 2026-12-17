@@ -4,7 +4,7 @@ export interface IEmployeeProduction {
   uuid: string;
   responsibleEmployeeUuid: string;
   productionSteps: IProductionStep[];
-  isOverdue: boolean,
+  isOverdue: boolean;
   createdAt: string;
   completedAt: string;
   deadline: string;
@@ -27,13 +27,13 @@ export interface IFormatedEmployeeProduction {
 }
 
 export interface IEmployeeProductionAnnualAnalysisScore {
-  month: number,
-  employeesProductions: IIndividualMonthlyEmployeeProduction[]
+  month: number;
+  employeesProductions: IIndividualMonthlyEmployeeProduction[];
 }
 
 export interface IIndividualMonthlyEmployeeProduction {
-  employeeName: string,
-  totalPoints: number,
+  employeeName: string;
+  totalPoints: number;
 }
 
 export interface IEmployeeProductionMonthlyAnalysisScore {

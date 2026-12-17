@@ -4,9 +4,7 @@ import styles from "./page.module.scss";
 import { api } from "@/services/api";
 import Link from "next/link";
 import { TableList } from "@/components/lists/tableList";
-import {
-  IEmployeeProductionMonthlyAnalysisScore,
-} from "@/types/employeeProduction.interface";
+import { IEmployeeProductionMonthlyAnalysisScore } from "@/types/employeeProduction.interface";
 import PageHeader from "@/components/ui/pageHeader";
 import { FaRegIdBadge } from "react-icons/fa";
 import { Suspense, useEffect, useState } from "react";

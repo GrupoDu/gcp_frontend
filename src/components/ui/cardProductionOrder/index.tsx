@@ -65,34 +65,30 @@ const CardProductionOrder = (props: CardRegisterProps) => {
   };
 
   return (
-      <div className={styles.cardRegisterContainer}>
-        <ProductInfo
-            name={props.name}
-            description={props.productDescription}
-            isVisible={isVisible}
-        />
-        <div className={styles.cardHeader}>
-          <div className={styles.status} style={{ backgroundColor: statusColor }}></div>
-          <h3 onMouseEnter={(e) => handleMousePos(e)} onMouseLeave={() => setIsVisible(false)}>
-            {props.title}
-          </h3>
-          {!isDone && (
-            <div className={styles.buttons}>
-              <EditButton href={`producao/atividade?formTo=edit&orderUuid=${props.productionOrderUuid}`} />
-              <DeleteButton deleteAction={() => handleDeleteClick()} />
-            </div>
-          )}
-        </div>
-        <span>
-          {props.date}
-          {deliveryDate}
-        </span>
-        <div className={styles.dash} />
-        <ProductionOrderDescription description={props.description} />
-        <LinkButton color="black" fullWidth={true} textAlign="center" href={`/producao/${props.registerId}`}>
-          Visualizar ordem de produção
-        </LinkButton>
+    <div className={styles.cardRegisterContainer}>
+      <ProductInfo name={props.name} description={props.productDescription} isVisible={isVisible} />
+      <div className={styles.cardHeader}>
+        <div className={styles.status} style={{ backgroundColor: statusColor }}></div>
+        <h3 onMouseEnter={(e) => handleMousePos(e)} onMouseLeave={() => setIsVisible(false)}>
+          {props.title}
+        </h3>
+        {!isDone && (
+          <div className={styles.buttons}>
+            <EditButton href={`producao/atividade?formTo=edit&orderUuid=${props.productionOrderUuid}`} />
+            <DeleteButton deleteAction={() => handleDeleteClick()} />
+          </div>
+        )}
       </div>
+      <span>
+        {props.date}
+        {deliveryDate}
+      </span>
+      <div className={styles.dash} />
+      <ProductionOrderDescription description={props.description} />
+      <LinkButton color="black" fullWidth={true} textAlign="center" href={`/producao/${props.registerId}`}>
+        Visualizar ordem de produção
+      </LinkButton>
+    </div>
   );
 };
 

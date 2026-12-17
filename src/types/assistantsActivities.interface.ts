@@ -16,7 +16,4 @@ export interface AssistantActivityPayload {
   type: string;
 }
 
-export interface CreateAssistantsActivities extends Omit<
-  AssistantsActivities,
-  "uuid" | "registeredAt"
-> {}
+export interface CreateAssistantsActivities extends Omit<AssistantsActivities, "uuid" | "registeredAt"> {}

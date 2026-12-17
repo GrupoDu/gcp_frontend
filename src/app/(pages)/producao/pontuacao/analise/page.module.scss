@@ -1,19 +1,19 @@
 @use "@/styles/_colors";
 
 .backButton {
-  padding: .6rem 2rem ;
+  padding: 0.6rem 2rem;
   color: white;
   background-color: black;
-  border-radius: .4rem;
+  border-radius: 0.4rem;
   text-decoration: none;
   width: fit-content;
 }
 
 .listCustomWrapper {
-    border: 1px solid var(--dark-blue);
-    border-radius: .2rem;
-    overflow-y: auto;
-    flex: 1;
+  border: 1px solid var(--dark-blue);
+  border-radius: 0.2rem;
+  overflow-y: auto;
+  flex: 1;
 }
 
 .notFound {
@@ -23,27 +23,27 @@
   border: 1px dashed var(--default-border);
   justify-content: center;
   padding: 1rem;
-  border-radius: .2rem;
+  border-radius: 0.2rem;
 }
 
 .chartsContainer {
-    height: 26rem;
+  height: 26rem;
+  display: flex;
+  gap: 0.4rem;
+
+  .barChartContainer {
+    padding: 1rem;
+    flex: 1;
+    border: 1px solid var(--default-border);
+    border-radius: 0.2rem;
+  }
+
+  .pieChartContainer {
+    width: 20rem;
+    padding: 0.8rem;
+    border: 1px solid var(--default-border);
+    border-radius: 0.2rem;
     display: flex;
-    gap: .4rem;
-
-    .barChartContainer {
-        padding: 1rem;
-        flex: 1;
-        border: 1px solid var(--default-border);
-        border-radius: .2rem;
-    }
-
-    .pieChartContainer {
-        width: 20rem;
-        padding: .8rem;
-        border: 1px solid var(--default-border);
-        border-radius: .2rem;
-        display: flex;
-        flex-direction: column;
-    }
+    flex-direction: column;
+  }
 }

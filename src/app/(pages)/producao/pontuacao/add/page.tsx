@@ -97,10 +97,12 @@ export default function AddEmployeeProductionPage() {
           <h3>Adicionar Produção</h3>
           <DateInput
             label="Data de Entrega"
-            setValue={(date) => setEmployeeProduction((prev) => ({
-              ...prev,
-              deadline: date
-            }))}
+            setValue={(date) =>
+              setEmployeeProduction((prev) => ({
+                ...prev,
+                deadline: date,
+              }))
+            }
             value={employeeProduction.deadline}
             isFilter={false}
           />
@@ -208,7 +210,7 @@ async function getEmployees(): Promise<Employee[]> {
 async function registerEmployee(newEmployeeProduction: ICreateEmployeeProduction): Promise<string> {
   const response = await api.post("employeeProduction/create", {
     ...newEmployeeProduction,
-    deadline: new Date(newEmployeeProduction.deadline)
+    deadline: new Date(newEmployeeProduction.deadline),
   });
 
   const data = response.data;

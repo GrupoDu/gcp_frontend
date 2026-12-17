@@ -19,7 +19,6 @@
     font-weight: 400;
   }
 
-
   .menuIcon {
     color: #000000;
     object-fit: contain;
@@ -36,18 +35,18 @@
   list-style: none inside none;
   display: flex;
   flex-direction: column;
-  gap: .4rem;
+  gap: 0.4rem;
   margin-left: 1rem;
 
   .sublink {
-    opacity: .6;
+    opacity: 0.6;
     flex: 1;
     display: flex;
     flex-direction: column;
 
     .link {
-      padding: .4rem;
-      border-radius: .2rem;
+      padding: 0.4rem;
+      border-radius: 0.2rem;
       border: 1px solid var(--default-border);
       text-decoration: none;
       color: black;
@@ -69,8 +68,6 @@
 .selected {
   color: white;
 }
-
-
 
 .menuIcon.selected {
   color: white;

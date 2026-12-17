@@ -7,10 +7,6 @@ export interface Employee {
   producedQuantity?: number;
 }
 
-type OmitPayload =
-  | "uuid"
-  | "deliveredActivitiesQuantity"
-  | "notDeliveredActivitiesQuantity"
-  | "producedQuantity";
+type OmitPayload = "uuid" | "deliveredActivitiesQuantity" | "notDeliveredActivitiesQuantity" | "producedQuantity";
 
 export interface EmployeePayload extends Omit<Employee, OmitPayload> {}

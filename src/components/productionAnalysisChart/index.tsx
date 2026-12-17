@@ -34,9 +34,7 @@ export const ProductionAnalysisChart = () => {
       ]
     : [];
 
-  const xAxisActivity = isActivitiesPopulated
-    ? employeeAnalysis.activities.map((activity) => activity.type)
-    : [];
+  const xAxisActivity = isActivitiesPopulated ? employeeAnalysis.activities.map((activity) => activity.type) : [];
 
   const yAxisActivity = isActivitiesPopulated
     ? [
