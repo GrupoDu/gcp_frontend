@@ -1,7 +1,7 @@
 import { IoMdClipboard } from "react-icons/io";
 import { LuGoal } from "react-icons/lu";
 import { MdDashboard } from "react-icons/md";
-import { FaRegIdBadge, FaUserCog } from "react-icons/fa";
+import { FaUserCog } from "react-icons/fa";
 import { GrAnalytics, GrUserWorker } from "react-icons/gr";
 import { IconType } from "react-icons";
 
@@ -24,12 +24,12 @@ export const SUPERVISOR_PAGES: MenuLink[] = [
   {
     MenuIcon: IoMdClipboard,
     pageName: "producao",
-    href: "producao",
+    href: "/producao",
     menuTitle: "Produção",
     sublinks: [
       {
-        sublinkName: "Individual",
-        href: "/producao/individual",
+        sublinkName: "Pontuação",
+        href: "/producao/pontuacao",
       },
       {
         sublinkName: "Soldadores",
@@ -44,7 +44,7 @@ export const SUPERVISOR_PAGES: MenuLink[] = [
   {
     MenuIcon: LuGoal,
     pageName: "metas",
-    href: DEFAULT_URL("metas"),
+    href: DEFAULT_URL("/metas"),
     menuTitle: "Metas",
   },
 ];
@@ -63,8 +63,8 @@ export const ADMIN_PAGES: MenuLink[] = [
     menuTitle: "Produção",
     sublinks: [
       {
-        sublinkName: "Individual",
-        href: "/producao/individual",
+        sublinkName: "Pontuação",
+        href: "/producao/pontuacao",
       },
       {
         sublinkName: "Soldadores",
@@ -79,19 +79,19 @@ export const ADMIN_PAGES: MenuLink[] = [
   {
     MenuIcon: LuGoal,
     pageName: "metas",
-    href: DEFAULT_URL("metas"),
+    href: DEFAULT_URL("/metas"),
     menuTitle: "Metas",
   },
   {
     MenuIcon: FaUserCog,
     pageName: "usuarios",
-    href: "usuarios",
+    href: "/usuarios",
     menuTitle: "Usuários",
   },
   {
     MenuIcon: GrUserWorker,
     pageName: "funcionarios",
-    href: "funcionarios",
+    href: "/funcionarios",
     menuTitle: "Funcionários",
   },
   {
