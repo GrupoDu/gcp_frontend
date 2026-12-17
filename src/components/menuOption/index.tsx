@@ -1,7 +1,6 @@
 "use client";
 
 import styles from "./styles.module.scss";
-import { IconType } from "react-icons";
 import Link from "next/link";
 import { useLoading } from "@/hooks/useLoading";
 import { MenuLink, Sublink } from "@/constants/menuOptions.constant";
@@ -49,13 +48,12 @@ function DisplaySublinks({
   sublinks?: Sublink[];
   isSubSelected: (subName: string) => boolean;
 }) {
-  const pathname = usePathname();
   if (!sublinks || sublinks.length === 0) return;
 
   return (
     <ul className={styles.sublinksList}>
-      {sublinks.map((s) => (
-        <li className={`${styles.sublink} ${isSubSelected(s.sublinkName) && styles.selected}`}>
+      {sublinks.map((s, index) => (
+        <li key={index} className={`${styles.sublink} ${isSubSelected(s.sublinkName) && styles.selected}`}>
           <Link href={s.href} className={styles.link}>
             <span>{s.sublinkName}</span>
           </Link>
