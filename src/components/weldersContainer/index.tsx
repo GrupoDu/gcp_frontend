@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useFetch } from "@/hooks/useFetch";
 import { WeldersActivities } from "@/types/weldersActivities.interface";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import { TableList } from "@/components/lists/tableList";
 import { Pagination } from "@/components/pagination";
 import { hasFilters } from "@/utils/hasFilters";
@@ -21,7 +21,7 @@ function WeldersContainer() {
       <td>{activity.employee.name}</td>
       <td>{activity.product ? activity.product.name : activity.descriptionGeneralActivity}</td>
       <td>{activity.producedQuantity}</td>
-      <td>{dataFormater(activity.registeredAt)}</td>
+      <td>{dateFormater(activity.registeredAt)}</td>
     </tr>
   ));
 
