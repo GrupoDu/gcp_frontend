@@ -6,7 +6,7 @@ import { FaExternalLinkAlt } from "react-icons/fa";
 import CardProductionOrder from "../ui/cardProductionOrder";
 import { useFetch } from "@/hooks/useFetch";
 import { ProductionOrder } from "@/types/productionOrder.interface";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import { titleFormatter } from "@/utils/titleFormatter";
 import { usePathname } from "next/navigation";
 
@@ -49,7 +49,7 @@ function DisplayProductionOrders({ data, productionOrders }: DisplayProductionOr
         title={titleFormatter(order.product.acronym, order.toBeProduced)}
         name={order.product.name}
         productDescription={order.product.description}
-        date={dataFormater(order.deadline)}
+        date={dateFormater(order.deadline)}
         deliveryDate={order.deliveredAt}
         description={order.description ?? ""}
       />

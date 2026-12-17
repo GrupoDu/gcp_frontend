@@ -7,7 +7,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { ProductionOrder } from "@/types/productionOrder.interface";
 import { useSearchParams } from "next/navigation";
 import CardProductionOrder from "@/components/ui/cardProductionOrder";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import { titleFormatter } from "@/utils/titleFormatter";
 
 const ProductionContainer = () => {
@@ -26,7 +26,7 @@ const ProductionContainer = () => {
             <li key={order.uuid}>
               <CardProductionOrder
                 productionOrderUuid={order.uuid ?? ""}
-                date={dataFormater(order.deadline)}
+                date={dateFormater(order.deadline)}
                 deliveryDate={order.deliveredAt}
                 description={order.description || ""}
                 productDescription={order.product.description || "Produto sem descrição"}

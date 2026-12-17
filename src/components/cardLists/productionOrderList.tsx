@@ -2,7 +2,7 @@
 
 import styles from "./styles.module.scss";
 import CardProductionOrder from "../ui/cardProductionOrder";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import { ProductionOrder } from "@/types/productionOrder.interface";
 import { useFetch } from "@/hooks/useFetch";
 import DataNotFound from "@/components/dataNotFound";
@@ -20,7 +20,7 @@ const ProductionOrderList = () => {
           <li key={order.uuid}>
             <CardProductionOrder
               productionOrderUuid={order.uuid ?? ""}
-              date={dataFormater(order.deadline)}
+              date={dateFormater(order.deadline)}
               deliveryDate={order.deliveredAt}
               description={order.description ?? ""}
               name={order.product.name}

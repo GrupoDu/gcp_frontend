@@ -3,7 +3,7 @@
 import styles from "./styles.module.scss";
 import LinkButton from "../../linkButton";
 import DeleteButton from "@/components/deleteButton";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import EditButton from "@/components/editButton";
 import { useModal } from "@/hooks/useModal";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -31,11 +31,11 @@ const CardProductionOrder = (props: CardRegisterProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const statusColor = props.status === "EmProducao" ? "#FFD079" : props.status === "Finalizado" ? "#009688" : "#d32f2f";
   const searchParams = useSearchParams();
-  const deliveryDate = props.deliveryDate || props.deliveryDate === "" ? ` - ${dataFormater(props.deliveryDate)}` : "";
+  const deliveryDate = props.deliveryDate || props.deliveryDate === "" ? ` - ${dateFormater(props.deliveryDate)}` : "";
   const isDone = props.status === "Finalizado";
   const router = useRouter();
   const pathname = usePathname();
-  const { setShowModal, showModal } = useModal();
+  const { setShowModal } = useModal();
 
   const handleMousePos = (e: React.MouseEvent) => {
     mousePosXRef.current = e.clientX;

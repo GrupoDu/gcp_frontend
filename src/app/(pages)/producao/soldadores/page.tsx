@@ -21,7 +21,7 @@ function WeldersActivitiesPage() {
       <main className={`mainContainer ${isLoading ? "loading" : ""}`}>
         <OpenMobileProvider>
           <Suspense>
-            <FiltersList hrefButton={"/soldadores/atividade"} buttonLabel={"Registrar atividade"}>
+            <FiltersList hrefButton={"soldadores/atividade"} buttonLabel={"Registrar atividade"}>
               <EmployeeInputSelect targetFilter={"welderUuid"} employeeRole={"Soldador"} />
               <MonthInputSelect />
             </FiltersList>

@@ -16,7 +16,7 @@ import LinkButton from "@/components/linkButton";
 import DeliverButton from "@/components/ui/deliverButton";
 import { CiSquareCheck } from "react-icons/ci";
 import { titleFormatter } from "@/utils/titleFormatter";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { getSlug } from "@/utils/getSlug";
 import { handlePatch } from "@/utils/handleSubmitUtils/handlePatch";
@@ -89,11 +89,11 @@ function ViewProductionOrderPage() {
           <div className={styles.registerInfosContainer}>
             <h2>{titleFormatter(productionOrder?.product?.acronym, productionOrder?.toBeProduced)}</h2>
             <span className={styles.dates}>
-              prazo de entrega: {dataFormater(productionOrder?.deadline || new Date())}
+              prazo de entrega: {dateFormater(productionOrder?.deadline || new Date())}
             </span>
             <span className={styles.dates}>status: {formatedStatus}</span>
             {isDone && (
-              <span className={styles.dates}>Entregue: {dataFormater(productionOrder?.deliveredAt || "")}</span>
+              <span className={styles.dates}>Entregue: {dateFormater(productionOrder?.deliveredAt || "")}</span>
             )}
             <p className={styles.descriptionField}>{description}</p>
             <hr />

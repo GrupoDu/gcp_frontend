@@ -13,7 +13,7 @@ import { SelectOption } from "@/types/selectOption.interface";
 import { Employee } from "@/types/employee.interface";
 import { useLoading } from "@/hooks/useLoading";
 import { BarLoader } from "react-spinners";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import { FaChevronRight } from "react-icons/fa6";
 import { LuCalendar, LuCalendarX2 } from "react-icons/lu";
 
@@ -82,12 +82,12 @@ export default function EmployeeProductionPage() {
             <div className={styles.deadline}>
               <span>
                 <LuCalendar />
-                {dataFormater(employeeProduction?.createdAt)}
+                {dateFormater(employeeProduction?.createdAt)}
               </span>
               <FaChevronRight />
               <span className={`${employeeProduction?.isOverdue && styles.isOverdue}`}>
                 <LuCalendarX2 />
-                {dataFormater(employeeProduction?.deadline)}
+                {dateFormater(employeeProduction?.deadline)}
               </span>
             </div>
           </div>

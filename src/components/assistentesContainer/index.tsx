@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useFetch } from "@/hooks/useFetch";
 import { AssistantsActivities } from "@/types/assistantsActivities.interface";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import { Pagination } from "@/components/pagination";
 import { TableList } from "@/components/lists/tableList";
 import { hasFilters } from "@/utils/hasFilters";
@@ -24,7 +24,7 @@ const AssistantContainer = () => {
       <td>{activity.employee.name}</td>
       <td>{activity.type}</td>
       <td>{activity.producedQuantity}</td>
-      <td>{dataFormater(activity.registeredAt)}</td>
+      <td>{dateFormater(activity.registeredAt)}</td>
     </tr>
   ));
 

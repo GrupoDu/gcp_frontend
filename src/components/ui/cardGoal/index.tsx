@@ -2,7 +2,7 @@ import styles from "./styles.module.scss";
 import { FaCheckCircle } from "react-icons/fa";
 import { IoIosCloseCircle } from "react-icons/io";
 import { FaClock } from "react-icons/fa";
-import { dataFormater } from "@/utils/dataFormater";
+import { dateFormater } from "@/utils/dateFormater";
 import DeleteButton from "@/components/deleteButton";
 import EditButton from "@/components/editButton";
 import DeliverButton from "../deliverButton";
@@ -67,7 +67,7 @@ const CardGoal = ({ title, description, status, deadline, goalId, refetch }: Car
         </div>
       </div>
       <hr />
-      <p className={styles.deadline}>Prazo: {dataFormater(deadline)}</p>
+      <p className={styles.deadline}>Prazo: {dateFormater(deadline)}</p>
       <p>{description ? description : "Sem descrição"}</p>
       <DisplayBottomButton status={status} goalId={goalId} refetch={refetch} />
     </div>
