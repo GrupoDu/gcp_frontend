@@ -125,7 +125,7 @@ function DisplayCharts({ employeesProduction }: DisplayChartProps) {
     );
   }
 
-  const barChartDataset = employeesProduction?.employeeScoring.map((score) => ({
+  const barChartDataset = employeesProduction.employeeScoring.map((score) => ({
     employeeName: score.employeeName,
     totalPoints: score.totalPoints,
     extraPoints: score.extraGains,
