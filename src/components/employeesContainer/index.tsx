@@ -43,9 +43,11 @@ const EmployeesContainer = () => {
   ));
 
   return (
-    <TableList tHeadValues={EMPLOYEE_TABLE_HEADS} isListPopulated={isListPopulated}>
-      {displayList}
-    </TableList>
+    <div className="tableWrapper">
+      <TableList tHeadValues={EMPLOYEE_TABLE_HEADS} isListPopulated={isListPopulated}>
+        {displayList}
+      </TableList>
+    </div>
   );
 };
 

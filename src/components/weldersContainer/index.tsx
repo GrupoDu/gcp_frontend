@@ -27,9 +27,11 @@ function WeldersContainer() {
 
   return (
     <>
-      <TableList isListPopulated={isListPopulated} tHeadValues={headValues}>
-        {displayList}
-      </TableList>
+      <div className="tableWrapper">
+        <TableList isListPopulated={isListPopulated} tHeadValues={headValues}>
+          {displayList}
+        </TableList>
+      </div>
       <Pagination maxPage={maxPages} />
     </>
   );

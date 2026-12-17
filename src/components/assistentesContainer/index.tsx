@@ -29,12 +29,12 @@ const AssistantContainer = () => {
   ));
 
   return (
-    <>
+    <div className={"tableWrapper"}>
       <TableList tHeadValues={headValues} isListPopulated={isListPopulated}>
         {displayList}
       </TableList>
       <Pagination maxPage={maxPages} />
-    </>
+    </div>
   );
 };
 

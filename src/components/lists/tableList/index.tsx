@@ -12,13 +12,11 @@ export const TableList = ({ children, tHeadValues, isListPopulated }: TableListP
   const headValues = tHeadValues.map((value) => <th key={value}>{value}</th>);
 
   return (
-    <div className="tableWrapper">
-      <table style={{ borderRadius: 0 }} className={"listContainer"}>
-        <thead className={"listHeader"}>
-          <tr>{headValues}</tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
+    <table style={{ borderRadius: 0 }} className={"listContainer"}>
+      <thead className={"listHeader"}>
+        <tr>{headValues}</tr>
+      </thead>
+      <tbody>{children}</tbody>
+    </table>
   );
 };
