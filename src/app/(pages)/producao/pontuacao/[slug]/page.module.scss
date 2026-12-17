@@ -1,0 +1,134 @@
+@use "@/styles/_colors";
+
+.employeeProductionContainer {
+  border: 1px solid var(--default-border);
+  padding: 0.6rem;
+  border-radius: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  .title {
+    display: flex;
+    flex-direction: row;
+    gap: .6rem;
+    align-items: end;
+
+    .separator {
+        height: 100%;
+        width: 1px;
+        background-color: colors.$textPrimary;
+    }
+
+    .deadline {
+        display: flex;
+        gap: .4rem;
+        align-items: center;
+
+        span {
+            border: 1px solid colors.$textPrimary;
+            color: colors.$textPrimary;
+            padding: .4rem;
+            border-radius: .2rem;
+        }
+    }
+  }
+
+  .employeeInfo {
+    display: flex;
+    gap: 0.4rem;
+    flex-direction: column;
+  }
+
+  .employeesBox {
+    flex: 1;
+    border: 1px solid var(--dark-blue);
+    display: flex;
+    align-items: center;
+    border-radius: 0.2rem;
+
+    .label {
+      background-color: var(--dark-blue);
+      color: white;
+      padding: 0.4rem;
+      font-weight: bold;
+    }
+
+    span:nth-child(2) {
+      margin-left: 0.4rem;
+    }
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .displayProcess {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .employeeSelect {
+      border: none;
+      border-radius: 0;
+      border-bottom: 2px solid colors.$chartIcon;
+      padding-left: 0;
+    }
+
+    .updateButton {
+      width: fit-content;
+      padding: 0.4rem 1.4rem;
+    }
+  }
+
+  .statusContainer {
+    padding: 0.4rem 1rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--default-border);
+    width: fit-content;
+  }
+
+  .status_Finalizado {
+    color: green;
+    border: 1px solid green;
+  }
+
+  .status_EmAndamento {
+    border: 1px solid #d7741f;
+    color: #d7741f;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 0.4rem;
+
+    .backButton {
+      padding: 0.6rem 1.4rem;
+      border-radius: 0.4rem;
+      text-decoration: none;
+      background-color: black;
+      color: white;
+      width: fit-content;
+    }
+
+    .markAsDoneButton {
+      padding: 0.4rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--default-border);
+      background-color: transparent;
+      cursor: pointer;
+    }
+  }
+}
+
+.disabled {
+  opacity: 0.6;
+}

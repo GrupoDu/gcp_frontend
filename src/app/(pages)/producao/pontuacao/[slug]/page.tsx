@@ -10,10 +10,12 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { SelectOption } from "@/types/selectOption.interface";
-import SelectInput from "@/components/ui/selectInput";
 import { Employee } from "@/types/employee.interface";
 import { useLoading } from "@/hooks/useLoading";
 import { BarLoader } from "react-spinners";
+import { dataFormater } from "@/utils/dataFormater";
+import { FaChevronRight } from "react-icons/fa6";
+import { LuCalendar, LuCalendarX2 } from "react-icons/lu";
 
 async function getEmployeeProduction(employeeProductionUuid: string): Promise<IEmployeeProduction> {
   const response = await api.get(`employeeProduction/${employeeProductionUuid}`, {
@@ -74,11 +76,27 @@ export default function EmployeeProductionPage() {
       <main className={"mainContainer"}>
         <div className={styles.employeeProductionContainer}>
           <ProductionStatus status={employeeProduction?.status ?? "status"} />
-          <h2>Detalhes da Produção</h2>
+          <div className={styles.title}>
+            <h2>Detalhes da Produção</h2>
+            <div className={styles.separator} />
+            <div className={styles.deadline}>
+              <span>
+                <LuCalendar />
+                {dataFormater(employeeProduction?.createdAt)}
+              </span>
+              <FaChevronRight />
+              <span className={`${employeeProduction?.isOverdue && styles.isOverdue}`}>
+                <LuCalendarX2 />
+                {dataFormater(employeeProduction?.deadline)}
+              </span>
+            </div>
+          </div>
           <div className={styles.subtitle}>
             <span className={styles.description}>{employeeProduction?.description ?? "Descrição não informada"}</span>
             {" — "}
-            <span>{employeeProduction?.points ?? 0} Pontos</span>
+            <span>
+              <strong>{employeeProduction?.points ?? 0} Pontos</strong>
+            </span>
           </div>
           <div className={styles.employeeInfo}>
             <div className={styles.employeesBox}>
@@ -94,11 +112,18 @@ export default function EmployeeProductionPage() {
               <span>{employeeProduction?.completedByEmployee?.name ?? "Ainda em produção"}</span>
             </div>
           </div>
+          <hr />
           <div className={styles.steps}>
             {employeeProduction?.productionSteps.map((s) => (
-              <DisplayProcess employeesOptions={employeesOptions} productionStep={s} setRefetch={setRefetch} />
+              <DisplayProcess
+                key={s.name}
+                employeesOptions={employeesOptions}
+                productionStep={s}
+                setRefetch={setRefetch}
+              />
             ))}
           </div>
+          <hr />
           <div className={styles.buttons}>
             <Link className={styles.backButton} href={"/producao/individual"}>
               <span>Voltar</span>
@@ -190,7 +215,7 @@ function DisplayProcess({ productionStep, employeesOptions, setRefetch }: Displa
   }
 
   return (
-    <>
+    <div className={styles.displayProcess}>
       <label className={styles.checkbox}>
         <input
           onChange={(e) =>
@@ -205,19 +230,25 @@ function DisplayProcess({ productionStep, employeesOptions, setRefetch }: Displa
           disabled={productionStep.isDone}
         />
         <span>{productionStep.name}</span>
-        <SelectInput
-          options={employeesOptions}
-          onChange={(e) =>
-            setCurrentStep((prevState) => ({
-              ...prevState,
-              employeeUuid: e.target.value,
-            }))
-          }
-          defaultValue={"Funcionário que Finalizou"}
-          value={currentStep.employeeUuid}
-          label={""}
-        />
       </label>
+      <select
+        className={styles.employeeSelect}
+        onChange={(e) =>
+          setCurrentStep((prevState) => ({
+            ...prevState,
+            employeeUuid: e.target.value,
+          }))
+        }
+        defaultValue={""}
+        value={currentStep.employeeUuid}
+      >
+        <option value="">Finalizado por...</option>
+        {employeesOptions.map((e) => (
+          <option key={e.value} value={e.value}>
+            {e.label}
+          </option>
+        ))}
+      </select>
       <button
         type={"button"}
         disabled={!canSendUpdate}
@@ -226,7 +257,7 @@ function DisplayProcess({ productionStep, employeesOptions, setRefetch }: Displa
       >
         Enviar Atualização
       </button>
-    </>
+    </div>
   );
 }
 

@@ -15,7 +15,6 @@ import { api } from "@/services/api";
 import {
   IEmployeeProduction,
   IEmployeeProductionMonthlyAnalysisScore,
-  IEmployeeProductionScore,
   IFormatedEmployeeProduction,
 } from "@/types/employeeProduction.interface";
 import { Suspense, useEffect, useState } from "react";
@@ -60,8 +59,10 @@ export default function IndividualProductionPage() {
             name="monthPicker"
             onChange={(e) => setMonth(new Date(e.target.value).getMonth() + 1)}
           >
-            {MONTHS_OPTIONS.map((month) => (
-              <option value={month.value}>{month.label}</option>
+            {MONTHS_OPTIONS.map((month, index) => (
+              <option key={index} value={month.value}>
+                {month.label}
+              </option>
             ))}
           </select>
         </div>
@@ -79,13 +80,13 @@ export default function IndividualProductionPage() {
             value={
               monthlyAnalysis?.employeeScoring[0] ? monthlyAnalysis?.employeeScoring[0].employeeName : "Funcionário"
             }
-            titleLink={`individual/pontuacao?month=${month}`}
+            titleLink={`pontuacao/analise?month=${month}`}
           />
         </div>
         <div className={styles.listContainer}>
           <OpenMobileProvider>
             <Suspense>
-              <FiltersList hrefButton={"individual/add"} buttonLabel={"Adiciona produção"}>
+              <FiltersList hrefButton={"pontuacao/add"} buttonLabel={"Adiciona produção"}>
                 <EmployeeDropdown />
                 <FilterDropdown placeholder={"Funcionário"} label={"Funcionário"} setValue={() => {}}>
                   <option value="" disabled={true} selected={true}>
@@ -96,16 +97,20 @@ export default function IndividualProductionPage() {
                   <option value="" disabled={true} selected={true}>
                     Escolha um status
                   </option>
-                  {EMPLOYEE_PRODUCTION_STATUS.map((s) => (
-                    <option value={s.value}>{s.label}</option>
+                  {EMPLOYEE_PRODUCTION_STATUS.map((s, index) => (
+                    <option key={index} value={s.value}>
+                      {s.label}
+                    </option>
                   ))}
                 </FilterDropdown>
               </FiltersList>
             </Suspense>
           </OpenMobileProvider>
-          <TableList tHeadValues={tableHeads} isListPopulated={true}>
-            <DisplayEmployeesProductionsList month={month} />
-          </TableList>
+          <div className="tableWrapper">
+            <TableList tHeadValues={tableHeads} isListPopulated={true}>
+              <DisplayEmployeesProductionsList month={month} />
+            </TableList>
+          </div>
         </div>
       </main>
     </div>
@@ -119,7 +124,6 @@ type EmployeeProductionPayload = {
 
 function DisplayEmployeesProductionsList({ month }: { month: number }) {
   const [employeesProductions, setEmployeesProductions] = useState<IFormatedEmployeeProduction[]>([]);
-  const [employeeScore, setEmployeeScore] = useState("");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -144,7 +148,7 @@ function DisplayEmployeesProductionsList({ month }: { month: number }) {
   }
 
   return employeesProductions.map((production) => (
-    <tr>
+    <tr key={production.uuid}>
       <td>{production.responsibleEmployeeName}</td>
       <td>{production.status}</td>
       <td>{`${production.pendingSteps} Processos`}</td>
@@ -174,14 +178,13 @@ async function getEmployeesProductions(month: number): Promise<EmployeeProductio
 }
 
 function formatDataToList(employeesProduction: IEmployeeProduction[]): IFormatedEmployeeProduction[] {
-  return employeesProduction.map((production) => {
-    return {
-      uuid: production.uuid,
-      responsibleEmployeeName: production.responsibleEmployee.name,
-      pendingSteps: production.productionSteps.filter((s) => !s.isDone).length,
-      points: production.points,
-      status: production.status,
-      completedEmployeeName: production.completedByEmployee?.name ?? "Ainda não finalizado",
-    };
-  });
+  return employeesProduction.map((production) => ({
+    uuid: production.uuid,
+    responsibleEmployeeName: production.responsibleEmployee.name,
+    isOverdue: production.isOverdue,
+    pendingSteps: production.productionSteps.filter((s) => !s.isDone).length,
+    points: production.points,
+    status: production.status,
+    completedEmployeeName: production.completedByEmployee?.name ?? "Ainda não finalizado",
+  }));
 }

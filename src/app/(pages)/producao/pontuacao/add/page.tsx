@@ -5,7 +5,7 @@ import PageHeader from "@/components/ui/pageHeader";
 import { FaRegIdBadge } from "react-icons/fa";
 import TextInput from "@/components/ui/textInput";
 import SelectInput from "@/components/ui/selectInput";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ICreateEmployeeProduction, ICreateProductionStep } from "@/types/employeeProduction.interface";
 import { api } from "@/services/api";
 import { Employee } from "@/types/employee.interface";
@@ -15,11 +15,13 @@ import { CiCircleInfo } from "react-icons/ci";
 import { useLoading } from "@/hooks/useLoading";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { DateInput } from "@/components/ui/dateInput";
 
 const EMPLOYEE_PROD_INIT: ICreateEmployeeProduction = {
   responsibleEmployeeUuid: "",
   description: "",
   points: 0,
+  deadline: "",
   steps: [],
 };
 
@@ -93,6 +95,15 @@ export default function AddEmployeeProductionPage() {
       <main className={"mainContainer"}>
         <form onSubmit={(e) => createEmployeeProduction(e)} className={styles.employeeProductionForm}>
           <h3>Adicionar Produção</h3>
+          <DateInput
+            label="Data de Entrega"
+            setValue={(date) => setEmployeeProduction((prev) => ({
+              ...prev,
+              deadline: date
+            }))}
+            value={employeeProduction.deadline}
+            isFilter={false}
+          />
           <div className={styles.topInputs}>
             <SelectInput
               options={employees}
@@ -175,8 +186,8 @@ function DisplaySteps({ steps, deleteFunc }: { steps: ICreateProductionStep[]; d
 
   return (
     <ul className={styles.steps}>
-      {steps.map((s) => (
-        <li>
+      {steps.map((s, index) => (
+        <li key={index}>
           <button type={"button"} onClick={() => deleteFunc(s.name)}>
             Remover
           </button>
@@ -195,7 +206,10 @@ async function getEmployees(): Promise<Employee[]> {
 }
 
 async function registerEmployee(newEmployeeProduction: ICreateEmployeeProduction): Promise<string> {
-  const response = await api.post("employeeProduction/create", newEmployeeProduction);
+  const response = await api.post("employeeProduction/create", {
+    ...newEmployeeProduction,
+    deadline: new Date(newEmployeeProduction.deadline)
+  });
 
   const data = response.data;
   return data.message;
