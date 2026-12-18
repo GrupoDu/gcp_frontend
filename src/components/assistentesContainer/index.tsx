@@ -13,9 +13,9 @@ import { hasFilters } from "@/utils/hasFilters";
  */
 const AssistantContainer = () => {
   const searchParams = useSearchParams();
-  const endpoint = `assistantActivity${hasFilters(searchParams) ? "/filter" : "/offset"}?${searchParams.toString()}`;
+  const endpointRoute = hasFilters(searchParams) ? "filter" : `offset?${searchParams.toString()}`;
+  const endpoint = `assistantActivity/${endpointRoute}`;
   const { data: activities, maxPages } = useFetch<AssistantsActivities[]>(endpoint);
-
   const headValues = ["Assistente", "Atividade", "Qtd.", "Data"];
   const isListPopulated = !!activities && activities?.length > 0;
 
@@ -30,7 +30,7 @@ const AssistantContainer = () => {
 
   return (
     <div className={"tableWrapper"}>
-      <TableList tHeadValues={headValues} isListPopulated={isListPopulated}>
+      <TableList heads={headValues} isListPopulated={isListPopulated}>
         {displayList}
       </TableList>
       <Pagination maxPage={maxPages} />
