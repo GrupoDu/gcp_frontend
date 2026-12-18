@@ -16,6 +16,12 @@ export interface IEmployeeProduction {
   completedByEmployeeUuid?: string | null;
 }
 
+export interface IEmployeeProductionFilters {
+  employeeRole?: string | null;
+  employeeUuid?: string | null;
+  status?: string | null;
+}
+
 export interface IFormatedEmployeeProduction {
   uuid: string;
   responsibleEmployeeName: string;
