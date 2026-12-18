@@ -30,7 +30,7 @@ export const EmployeeAnalysisHeader = () => {
         <div className={styles.info}>
           <span className={styles.label}>Produção passada</span>
           <span className={styles.value}>{lastProductionCount?.monthlyProduction || 0} un</span>
-          <span className={styles.subText}>{MONTHS[lastProductionCount?.month || 0 - 1 || 1]}</span>
+          <span className={styles.subText}>{MONTHS[(lastProductionCount?.month ?? 0) - 1 || 1]}</span>
         </div>
       </div>
       <div className={`${styles.statCard} ${styles.current}`}>
