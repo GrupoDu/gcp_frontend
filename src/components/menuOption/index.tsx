@@ -16,8 +16,8 @@ const MenuOption = ({ menuLink, onClick }: MenuOptionsProps) => {
   const pathname = usePathname();
   const { href, MenuIcon, menuTitle, pageName, sublinks } = menuLink;
   const isSelected = () => pageName === pathname.split("/")[1];
-  const isSubSelected = (subName: string) => {
-    return subName.toLowerCase() === pathname.split("/")[2];
+  const isSubSelected = (subPageName: string) => {
+    return subPageName === pathname.split("/")[2];
   };
 
   const handleClick = () => {
@@ -53,7 +53,7 @@ function DisplaySublinks({
   return (
     <ul className={styles.sublinksList}>
       {sublinks.map((s, index) => (
-        <li key={index} className={`${styles.sublink} ${isSubSelected(s.sublinkName) && styles.selected}`}>
+        <li key={index} className={`${styles.sublink} ${isSubSelected(s.pageName) && styles.selected}`}>
           <Link href={s.href} className={styles.link}>
             <span>{s.sublinkName}</span>
           </Link>

@@ -7,6 +7,7 @@ import { IconType } from "react-icons";
 
 export interface Sublink {
   sublinkName: string;
+  pageName: string;
   href: string;
 }
 
@@ -29,14 +30,17 @@ export const SUPERVISOR_PAGES: MenuLink[] = [
     sublinks: [
       {
         sublinkName: "Pontuação",
+        pageName: "pontuacao",
         href: "/producao/pontuacao",
       },
       {
         sublinkName: "Soldadores",
+        pageName: "soldadores",
         href: DEFAULT_URL("/producao/soldadores"),
       },
       {
         sublinkName: "Assistentes",
+        pageName: "assistentes",
         href: DEFAULT_URL("/producao/assistentes"),
       },
     ],
@@ -64,14 +68,17 @@ export const ADMIN_PAGES: MenuLink[] = [
     sublinks: [
       {
         sublinkName: "Pontuação",
+        pageName: "pontuacao",
         href: "/producao/pontuacao",
       },
       {
         sublinkName: "Soldadores",
+        pageName: "soldadores",
         href: DEFAULT_URL("/producao/soldadores"),
       },
       {
         sublinkName: "Assistentes",
+        pageName: "assistentes",
         href: DEFAULT_URL("/producao/assistentes"),
       },
     ],

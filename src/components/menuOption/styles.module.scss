@@ -26,6 +26,13 @@
     height: auto;
   }
 
+  .link {
+    background-color: colors.$menuSelectedTextBlue;
+    color: white;
+    border-color: colors.$menuSelectedTextBlue;
+    font-weight: bold;
+  }
+
   &:hover {
     transform: translateX(0.4em);
   }
@@ -51,15 +58,22 @@
       text-decoration: none;
       color: black;
     }
+    
+    .selected {
+      opacity: 1;
+      border-color: colors.$menuSelectedTextBlue;
+      background-color: transparent;
+    }
   }
 
   .selected {
     opacity: 1;
 
     .link {
-      background-color: colors.$menuSelectedTextBlue;
-      color: white;
-      border-color: colors.$menuSelectedTextBlue;
+      background-color: transparent;
+      color: colors.$menuSelectedTextBlue;
+      border: 1px solid colors.$menuSelectedTextBlue;
+      border-left: 4px solid colors.$menuSelectedTextBlue;
       font-weight: bold;
     }
   }
