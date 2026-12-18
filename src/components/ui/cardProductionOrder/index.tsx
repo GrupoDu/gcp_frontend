@@ -85,7 +85,7 @@ const CardProductionOrder = (props: CardRegisterProps) => {
       </span>
       <div className={styles.dash} />
       <ProductionOrderDescription description={props.description} />
-      <LinkButton color="black" fullWidth={true} textAlign="center" href={`/producao/${props.registerId}`}>
+      <LinkButton color="black" useFullWidth={true} textAlign="center" href={`/producao/${props.registerId}`}>
         Visualizar ordem de produção
       </LinkButton>
     </div>

@@ -63,7 +63,7 @@ const FiltersList = ({ buttonLabel, children, filterFunc, hrefButton, style }: F
         </label>
         <label className={styles.addButton}>
           <span>{buttonLabel}</span>
-          <LinkButton href={hrefButton} color="black" fullWidth={true}>
+          <LinkButton href={hrefButton} color="black" useFullWidth={true}>
             <FaPlus color={"white"} />
             <span>Adicionar</span>
           </LinkButton>

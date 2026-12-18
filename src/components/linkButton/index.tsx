@@ -9,12 +9,25 @@ type LinkButtonProps = {
   children: React.ReactNode;
   href: string;
   color: "black" | "white";
-  fullWidth?: boolean;
+  useFullWidth?: boolean;
   textAlign?: "center" | "flex-start";
   style?: React.CSSProperties;
 };
 
-const LinkButton = ({ href, children, Icon, color, fullWidth, textAlign, style }: LinkButtonProps) => {
+/**
+ * Botão de Link
+ *
+ * @param param0
+ * @param {string} param0.href - url
+ * @param {ReactNode} param0.children
+ * @param {IconType} param0.Icon - Icone para o botão
+ * @param {"black" | "white"} param0.color - Cores
+ * @param {bool} param0.useFullWidth - Boleano para especificar se o botão ocupa 100% do espaço
+ * @param {"center" | "flex-start"} param0.textAlign - Opção de alinhamento
+ * @param {CSSProperties} param0.style - Estilos customizados
+ * @constructor
+ */
+const LinkButton = ({ href, children, Icon, color, useFullWidth, textAlign, style }: LinkButtonProps) => {
   const { setIsLoading } = useLoading();
 
   return (
@@ -26,8 +39,8 @@ const LinkButton = ({ href, children, Icon, color, fullWidth, textAlign, style }
         backgroundColor: color,
         color: color === "black" ? "white" : "black",
         border: color === "black" ? "none" : "1px solid #D4D4D4",
-        flex: fullWidth ? 1 : 0,
-        width: fullWidth ? "100%" : "fit-content",
+        flex: useFullWidth ? 1 : 0,
+        width: useFullWidth ? "100%" : "fit-content",
         justifyContent: textAlign ? textAlign : "flex-start",
       }}
       className={styles.linkButtonContainer}

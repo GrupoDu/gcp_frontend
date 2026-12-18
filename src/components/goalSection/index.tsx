@@ -15,7 +15,7 @@ const GoalSection = () => {
     <div className={styles.goalSectionContainer}>
       <h3>Metas pendentes</h3>
       <div className={styles.goalButtons}>
-        <LinkButton color="black" href="/metas/register" fullWidth={false} Icon={FaPlus}>
+        <LinkButton color="black" href="/metas/register" useFullWidth={false} Icon={FaPlus}>
           Criar nova meta
         </LinkButton>
         <LinkButton color="black" href="/metas" Icon={FaExternalLinkAlt}>
