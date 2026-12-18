@@ -160,6 +160,7 @@ async function handleCreate(e: React.SubmitEvent, payload: ProductionOrderPayloa
  *
  * @param e - Evento
  * @param payload - Payload a ser enviado
+ * @param uuid - `uuid` do funcionário
  */
 async function handleEdit(e: React.SubmitEvent, payload: ProductionOrderEditPayload, uuid: string) {
   e.preventDefault();
