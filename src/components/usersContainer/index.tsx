@@ -11,9 +11,6 @@ import { toast } from "react-toastify";
 import { api } from "@/services/api";
 import { Modal } from "../modal";
 import { useModal } from "@/hooks/useModal";
-import EditButton from "@/components/editButton";
-import { AnalysisButton } from "@/components/analysisButton";
-import DeleteButton from "@/components/deleteButton";
 
 const UsersContainer = () => {
   const searchParams = useSearchParams();
