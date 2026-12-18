@@ -44,7 +44,7 @@ const EmployeesContainer = () => {
 
   return (
     <div className="tableWrapper">
-      <TableList tHeadValues={EMPLOYEE_TABLE_HEADS} isListPopulated={isListPopulated}>
+      <TableList heads={EMPLOYEE_TABLE_HEADS} isListPopulated={isListPopulated}>
         {displayList}
       </TableList>
     </div>

@@ -28,7 +28,7 @@ function WeldersContainer() {
   return (
     <>
       <div className="tableWrapper">
-        <TableList isListPopulated={isListPopulated} tHeadValues={headValues}>
+        <TableList isListPopulated={isListPopulated} heads={headValues}>
           {displayList}
         </TableList>
       </div>

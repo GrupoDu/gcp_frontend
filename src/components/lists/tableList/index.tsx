@@ -2,14 +2,23 @@ import DataNotFound from "@/components/dataNotFound";
 
 type TableListProps = {
   children: React.ReactNode;
-  tHeadValues: string[];
+  heads: string[];
   isListPopulated: boolean;
 };
 
-export const TableList = ({ children, tHeadValues, isListPopulated }: TableListProps) => {
+/**
+ * Componente de lista em Tabela
+ *
+ * @param param0
+ * @param {ReactNode} param0.children - `tr`s de `tbody`
+ * @param {string[]} param0.heads - Heads da tabela
+ * @param {bool} param0.isListPopulated - Boleano indicando se lista está populada
+ * @constructor
+ */
+export const TableList = ({ children, heads, isListPopulated }: TableListProps) => {
   if (!isListPopulated) return <DataNotFound />;
 
-  const headValues = tHeadValues.map((value) => <th key={value}>{value}</th>);
+  const headValues = heads.map((value) => <th key={value}>{value}</th>);
 
   return (
     <table style={{ borderRadius: 0 }} className={"listContainer"}>

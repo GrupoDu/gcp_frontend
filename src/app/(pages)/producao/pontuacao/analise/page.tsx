@@ -89,7 +89,7 @@ function DisplayScore({ setProductionScore, productionScore }: DisplayScoreProps
   if (!productionScore?.employeeScoring || productionScore?.employeeScoring.length < 1) return <ScoreNotFound />;
 
   return (
-    <TableList tHeadValues={tableHeads} isListPopulated={true}>
+    <TableList heads={tableHeads} isListPopulated={true}>
       {productionScore.employeeScoring.map((score, index) => (
         <tr key={index}>
           <td>{score.employeeName}</td>
