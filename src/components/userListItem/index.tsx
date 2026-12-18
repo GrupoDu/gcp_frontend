@@ -3,9 +3,9 @@ import styles from "./styles.module.scss";
 import DeleteButton from "../deleteButton";
 import EditButton from "../editButton";
 import { usePathname } from "next/navigation";
-import { UserPublic } from "@/types/user.interface";
-import { AnalysisButton } from "@/components/analysisButton";
 import { useModal } from "@/hooks/useModal";
+import { FaChartLine } from "react-icons/fa";
+import Link from "next/link";
 
 type ListItemData = {
   uuid: string;
@@ -20,7 +20,7 @@ type ListItemProps = {
   deleteButtonEndpoint: string;
 };
 
-const ListItem = ({ data, refetch, deleteButtonEndpoint }: ListItemProps) => {
+const ListItem = ({ data }: ListItemProps) => {
   const { setShowModal } = useModal();
   const pathname = usePathname();
   const isEmployeePage = pathname.includes("funcionarios");
@@ -34,7 +34,12 @@ const ListItem = ({ data, refetch, deleteButtonEndpoint }: ListItemProps) => {
       <td>
         <div className={styles.buttons}>
           <EditButton href={`${pathname}/edit/${uuid}`} />
-          {isEmployeePage && <AnalysisButton employee_uuid={`analises/${uuid}?role=${role}`} />}
+          {isEmployeePage && (
+            <Link className={styles.analysisButtonContainer} href={`analises/${uuid}?role=${role}`}>
+              <FaChartLine className={styles.chartIcon} />
+              <span>Análises</span>
+            </Link>
+          )}
           <DeleteButton deleteAction={() => setShowModal(true)} />
         </div>
       </td>
