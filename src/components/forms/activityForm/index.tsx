@@ -11,6 +11,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { DateInput } from "@/components/ui/dateInput";
 import { DefaultButton } from "@/components/ui/defaultButton";
 import { Product } from "@/types/product.interface";
+import { getOptions } from "@/utils/getOptions";
 
 const ActivityForm = () => {
   const [deadline, setDeadline] = useState("");
@@ -18,10 +19,7 @@ const ActivityForm = () => {
   const [product, setProduct] = useState("");
   const { data: products } = useFetch<Product[]>("product");
   const router = useRouter();
-  const productOptions = products?.map((product) => ({
-    value: product.uuid!,
-    label: product.name,
-  }));
+  const productOptions = products?.map((product) => getOptions(product.uuid!, product.name));
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
