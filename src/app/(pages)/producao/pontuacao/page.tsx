@@ -6,14 +6,14 @@ import { FaRegIdBadge } from "react-icons/fa";
 import { MONTHS_OPTIONS } from "@/constants/monthsOptions.constant";
 import { ProductionGeneralAnalysisCard } from "@/components/productionGeneralAnalysisCard";
 import FiltersList from "@/components/filtersList";
-import FilterDropdown from "@/components/ui/filterDropdown";
-import EmployeeDropdown from "@/components/employeeDropdown";
+import FilterDropdownBase from "@/components/ui/filterDropdown";
 import OpenMobileProvider from "@/providers/openMobile.provider";
 import { TableList } from "@/components/lists/tableList";
 import { EMPLOYEE_PRODUCTION_STATUS } from "@/constants/employeeProductionStatus.constant";
 import { api } from "@/services/api";
 import {
   IEmployeeProduction,
+  IEmployeeProductionFilters,
   IEmployeeProductionMonthlyAnalysisScore,
   IFormatedEmployeeProduction,
 } from "@/types/employeeProduction.interface";
@@ -21,21 +21,27 @@ import { Suspense, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { useLoading } from "@/hooks/useLoading";
+import { useSearchParams } from "next/navigation";
+import { Employee } from "@/types/employee.interface";
+import getEmployees from "@/utils/getEmployees";
 
 export default function IndividualProductionPage() {
   const [monthlyAnalysis, setMonthlyAnalysis] = useState<IEmployeeProductionMonthlyAnalysisScore | null>(null);
   const { setIsLoading } = useLoading();
   const [month, setMonth] = useState(new Date().getMonth() + 1);
+  const [employees, setEmployees] = useState<Employee[]>([]);
   const tableHeads = ["FUNCIONÁRIO", "STATUS", "PROCESSOS PENDENTES", "FINALIZADO POR", "PONTOS", "AÇÕES"];
 
   useEffect(() => {
-    const fetchEmployeeScore = async () => {
+    const fetchData = async () => {
       setIsLoading(true);
 
       try {
-        const data = await getEmployeeScore(month);
+        const fetchedAnalysis = await getEmployeeScore(month);
+        const { employees } = await getEmployees();
 
-        setMonthlyAnalysis(data);
+        setMonthlyAnalysis(fetchedAnalysis);
+        setEmployees(employees ?? []);
       } catch (e) {
         toast.error("Erro ao buscar funcionário com maior pontuação");
         console.error((e as Error).message);
@@ -44,7 +50,7 @@ export default function IndividualProductionPage() {
       }
     };
 
-    fetchEmployeeScore();
+    fetchData();
   }, [month]);
 
   return (
@@ -87,27 +93,32 @@ export default function IndividualProductionPage() {
           <OpenMobileProvider>
             <Suspense>
               <FiltersList hrefButton={"pontuacao/add"} buttonLabel={"Adiciona produção"}>
-                <EmployeeDropdown />
-                <FilterDropdown placeholder={"Funcionário"} label={"Funcionário"} setValue={() => {}}>
-                  <option value="" disabled={true} selected={true}>
-                    Escolha um funcionário
-                  </option>
-                </FilterDropdown>
-                <FilterDropdown placeholder={"Status"} label={"Status"} setValue={() => {}}>
-                  <option value="" disabled={true} selected={true}>
-                    Escolha um status
+                <FilterDropdownBase paramKey={"employeeRole"} label={"Cargo"} setValue={() => {}}>
+                  <option value="">Todos</option>
+                  <option value="Soldador">Soldador</option>
+                  <option value="Assistente">Assistente</option>
+                </FilterDropdownBase>
+                <FilterDropdownBase paramKey={"employeeUuid"} label={"Funcionário"} setValue={() => {}}>
+                  <option value="">Todos</option>
+                  {employees.map((e) => (
+                    <option value={e.uuid}>{e.name}</option>
+                  ))}
+                </FilterDropdownBase>
+                <FilterDropdownBase paramKey={"status"} label={"Status"} setValue={() => {}}>
+                  <option value="" selected={true}>
+                    Todos
                   </option>
                   {EMPLOYEE_PRODUCTION_STATUS.map((s, index) => (
                     <option key={index} value={s.value}>
                       {s.label}
                     </option>
                   ))}
-                </FilterDropdown>
+                </FilterDropdownBase>
               </FiltersList>
             </Suspense>
           </OpenMobileProvider>
           <div className="tableWrapper">
-            <TableList tHeadValues={tableHeads} isListPopulated={true}>
+            <TableList heads={tableHeads} isListPopulated={true}>
               <DisplayEmployeesProductionsList month={month} />
             </TableList>
           </div>
@@ -124,11 +135,21 @@ type EmployeeProductionPayload = {
 
 function DisplayEmployeesProductionsList({ month }: { month: number }) {
   const [employeesProductions, setEmployeesProductions] = useState<IFormatedEmployeeProduction[]>([]);
+  const searchParams = useSearchParams();
+  const employeeRole = searchParams.get("employeeRole");
+  const employeeUuid = searchParams.get("employeeUuid");
+  const status = searchParams.get("status");
 
   useEffect(() => {
     const fetchData = async () => {
+      const filters: IEmployeeProductionFilters = {
+        employeeRole,
+        employeeUuid,
+        status,
+      };
+
       try {
-        const data = await getEmployeesProductions(month);
+        const data = await getEmployeesProductions(month, filters);
 
         setEmployeesProductions(formatDataToList(data.data));
       } catch (e) {
@@ -137,7 +158,7 @@ function DisplayEmployeesProductionsList({ month }: { month: number }) {
     };
 
     fetchData();
-  }, [month]);
+  }, [month, employeeRole, status, employeeUuid]);
 
   if (employeesProductions.length === 0) {
     return (
@@ -155,7 +176,9 @@ function DisplayEmployeesProductionsList({ month }: { month: number }) {
       <td>{production.completedEmployeeName}</td>
       <td>{production.points}</td>
       <td>
-        <Link href={`individual/${production.uuid}`}>Visualizar</Link>
+        <Link className={styles.actionButton} href={`pontuacao/${production.uuid}`}>
+          Visualizar
+        </Link>
       </td>
     </tr>
   ));
@@ -169,12 +192,34 @@ async function getEmployeeScore(month: number): Promise<IEmployeeProductionMonth
   return data.data;
 }
 
-async function getEmployeesProductions(month: number): Promise<EmployeeProductionPayload> {
-  const response = await api.get(`employeeProduction/monthly/${month}`, {
+async function getEmployeesProductions(
+  month: number,
+  filters: IEmployeeProductionFilters,
+): Promise<EmployeeProductionPayload> {
+  const filterEntries = Object.entries(filters);
+  const hasFilters = filterEntries.some(([_, value]) => value !== null && value.trim !== "");
+
+  const filterParams = setEmployeeProductionFiltersParams(filters);
+
+  const filterEndpoint = hasFilters ? `filtered?${filterParams.toString()}` : ``;
+
+  const response = await api.get(`employeeProduction/monthly/${month}/${filterEndpoint}`, {
     withCredentials: true,
   });
 
   return response.data;
+}
+
+function setEmployeeProductionFiltersParams(filters: IEmployeeProductionFilters) {
+  const params = new URLSearchParams();
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== null && value.trim !== "") {
+      params.set(key, value);
+    }
+  });
+
+  return params;
 }
 
 function formatDataToList(employeesProduction: IEmployeeProduction[]): IFormatedEmployeeProduction[] {

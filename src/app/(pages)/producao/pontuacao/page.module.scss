@@ -1,3 +1,5 @@
+@use "@/styles/_colors";
+
 .monthPickerContainer {
   display: flex;
   align-items: center;
@@ -27,4 +29,14 @@
 .monthlyGeneralAnalysis {
   display: flex;
   gap: 0.8rem;
+}
+
+.actionButton {
+  padding: .6rem 1rem;
+  text-decoration: none;
+  border: 1px solid var(--default-border);
+  color: colors.$textPrimary;
+  background-color: white;
+  cursor: pointer;
+  border-radius: .2rem;
 }
