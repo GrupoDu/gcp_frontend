@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./styles.module.scss";
 import LinkButton from "@/components/linkButton";
 import { handleFormSubmit } from "@/utils/handleFormSubmit";
@@ -47,6 +47,14 @@ function copyToClipboard(password: string) {
   toast.success("Senha copiada para a área de transferência");
 }
 
+/**
+ * Formulário de usuário
+ *
+ * @param param0
+ * @param param0.isEdit - Boleano especificando se é formulário de edição
+ * @param param0.user - Dados do usuário — se for página de edição
+ * @constructor
+ */
 const UserForm = ({ isEdit, user }: { isEdit?: boolean; user?: User }) => {
   const router = useRouter();
   const { setIsLoading } = useLoading();
