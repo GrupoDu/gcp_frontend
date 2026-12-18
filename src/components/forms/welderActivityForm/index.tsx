@@ -11,6 +11,7 @@ import { DefaultButton } from "@/components/ui/defaultButton";
 import { useRouter } from "next/navigation";
 import { api } from "@/services/api";
 import { toast } from "react-toastify";
+import { getOptions } from "@/utils/getOptions";
 
 export const WelderActivityForm = () => {
   const [welder, setWelder] = useState("");
@@ -24,15 +25,8 @@ export const WelderActivityForm = () => {
   const { data: welders } = useFetch<Employee[]>("employee/filter?role=Soldador");
   const { data: products } = useFetch<Product[]>("product");
 
-  const weldersOptions = welders?.map((welder) => ({
-    value: welder.uuid || "",
-    label: welder.name,
-  }));
-  const productsOptions =
-    products?.map((product) => ({
-      value: product.uuid || "",
-      label: product.acronym,
-    })) || [];
+  const weldersOptions = welders?.map((welder) => getOptions(welder.uuid || "", welder.name));
+  const productsOptions = products?.map((product) => getOptions(product.uuid || "", product.acronym)) || [];
   const handleTextLimitChange = (value: string) => {
     const fullLengthString = value.length;
     setTextLimitCount(50 - fullLengthString);
@@ -42,14 +36,16 @@ export const WelderActivityForm = () => {
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
+    const payload = {
+      welderUuid: welder,
+      productUuid: producedProduct || null,
+      producedQuantity: producedQuantity,
+      descriptionGeneralActivity: description,
+      isGeneralActivity: isGeneralActivity,
+    };
+
     try {
-      await api.post("welderActivity/register", {
-        welderUuid: welder,
-        productUuid: producedProduct || null,
-        producedQuantity: producedQuantity,
-        descriptionGeneralActivity: description,
-        isGeneralActivity: isGeneralActivity,
-      });
+      await api.post("welderActivity/register", payload);
 
       toast.success("Atividade registrada com sucesso!");
       router.push("/soldadores?page=1&pageSize=13");
