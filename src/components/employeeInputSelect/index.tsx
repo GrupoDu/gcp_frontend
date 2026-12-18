@@ -1,11 +1,10 @@
 import SelectInput from "../ui/selectInput";
-import styles from "./styles.module.scss";
 import { useState } from "react";
 import { setQueryParams } from "@/utils/setQueryParams";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { SelectOption } from "@/types/selectOption.interface";
 import { useFetch } from "@/hooks/useFetch";
 import { Employee } from "@/types/employee.interface";
+import { getOptions } from "@/utils/getOptions";
 
 type EmployeeInputSelectProps = {
   targetFilter: "welderUuid" | "assistantUuid";
@@ -18,6 +17,7 @@ export const EmployeeInputSelect = ({ targetFilter, employeeRole }: EmployeeInpu
   const { data: employees } = useFetch<Employee[]>(`employee/filter?role=${employeeRole}`);
   const searchParams = useSearchParams();
   const pathname = usePathname();
+  const employeesOptions = employees?.map((employee) => getOptions(employee.uuid, employee.name));
 
   const handleEmployeeChange = (value: string) => {
     setEmployeeFilter(value);
@@ -30,17 +30,8 @@ export const EmployeeInputSelect = ({ targetFilter, employeeRole }: EmployeeInpu
       onChange={(e) => handleEmployeeChange(e.target.value)}
       value={employeeFilter}
       label={employeeRole}
-      options={extractEmployeeOptions(employees)}
+      options={employeesOptions}
       defaultValue={"Selecione um soldador"}
     />
   );
 };
-
-function extractEmployeeOptions(employees: Employee[] | undefined) {
-  if (!employees) return [];
-
-  return employees.map((employee) => ({
-    value: employee.uuid,
-    label: employee.name,
-  }));
-}

@@ -3,6 +3,7 @@
 import SelectInput from "@/components/ui/selectInput";
 import { useFetch } from "@/hooks/useFetch";
 import { Employee } from "@/types/employee.interface";
+import { getOptions } from "@/utils/getOptions";
 
 type AssistantsDropdownProps = {
   setAssistantsFilter: (value: string) => void;
@@ -12,10 +13,7 @@ type AssistantsDropdownProps = {
 const AssistantsDropdown = (props: AssistantsDropdownProps) => {
   const { setAssistantsFilter, assistantsFilter } = props;
   const { data: assistants } = useFetch<Employee[]>("employee/filter?role=Assistente");
-  const assistantsOptions = assistants?.map((assistant) => ({
-    value: assistant.uuid || "",
-    label: assistant.name || "",
-  }));
+  const assistantsOptions = assistants?.map((assistant) => getOptions(assistant.uuid, assistant.name));
 
   return (
     <SelectInput
