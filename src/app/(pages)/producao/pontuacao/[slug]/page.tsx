@@ -40,7 +40,7 @@ export default function EmployeeProductionPage() {
     try {
       await api.patch(`employeeProduction/update/done/${params.slug}`);
       toast.success("Produção marcada como concluída.");
-      router.push("/producao/individual");
+      router.push("/producao/pontuacao");
     } catch (e) {
       toast.error("Houve um erro ao marcar a produção como concluída.");
       console.error((e as Error).message);
@@ -125,7 +125,7 @@ export default function EmployeeProductionPage() {
           </div>
           <hr />
           <div className={styles.buttons}>
-            <Link className={styles.backButton} href={"/producao/individual"}>
+            <Link className={styles.backButton} href={"/producao/pontuacao"}>
               <span>Voltar</span>
             </Link>
             {employeeProduction?.productionSteps.every((s) => s.isDone) &&

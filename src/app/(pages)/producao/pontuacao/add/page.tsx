@@ -168,7 +168,7 @@ export default function AddEmployeeProductionPage() {
             <DisplaySteps steps={employeeProduction.steps} deleteFunc={handleRemoveProcess} />
           </div>
           <div className={styles.buttons}>
-            <Link className={styles.backButton} href={"/producao/individual"}>
+            <Link className={styles.backButton} href={"/producao/pontuacao"}>
               <span>Voltar</span>
             </Link>
             <button disabled={isLoading} type={"submit"}>
