@@ -22,6 +22,7 @@ const EmployeeAnalysisContainer = ({ employeeRole }: { employeeRole: string }) =
     );
   }
 
+  const employeesNames = employees?.map((employee) => employee.name) || [];
   const employeesAnalysis = [
     {
       data: employees.map((w) => w.producedQuantity || 0),
@@ -29,11 +30,9 @@ const EmployeeAnalysisContainer = ({ employeeRole }: { employeeRole: string }) =
       color: "#2196f3",
     },
   ];
+  const isAnalysisPopulated = employeesAnalysis.length === 0;
 
-  const employeesNames = employees?.map((employee) => employee.name) || [];
-
-  // Se não houver soldadores, mostra aviso
-  if (employeesAnalysis.length === 0 || !employees) {
+  if (isAnalysisPopulated || !employees) {
     return (
       <div className={styles.chartContainer}>
         <div className={styles.chartTitle}>
